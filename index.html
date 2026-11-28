@@ -23,7 +23,7 @@
       <button id="playBtn">JOGAR</button>
       <div id="menuMsg"></div>
       <ul class="help">
-        <li>💻 <b>WASD</b> mover · <b>Espaço</b> saltar · <b>1-5</b> itens · <b>Clique esq.</b> usar/colocar · <b>Clique dir.</b> partir bloco · <b>F</b> soco</li>
+        <li>💻 <b>WASD</b> mover · <b>Espaço</b> saltar · <b>1-5</b> itens · <b>Clique esq.</b> usar/colocar · <b>Clique dir.</b> partir bloco · <b>F</b> soco · <b>T</b> falar com a IA 🤖</li>
         <li>📱 Joystick à esquerda · arrasta no ecrã para olhar · ✋ usar · ⛏ partir · 👊 soco com a mão vazia (jogo na horizontal)</li>
         <li>Itens aleatórios chegam a cada 5 segundos. Só jogadores reais, sem bots!</li>
       </ul>
@@ -51,6 +51,15 @@
     <div id="effects"></div>
     <div id="selName"></div>
     <div id="hotbar"></div>
+
+    <div id="aiBox" class="hidden">
+      <div id="aiLog"></div>
+      <div id="aiRow">
+        <input id="aiInput" maxlength="300" placeholder="Pergunta à IA… (Enter)" autocomplete="off">
+        <button id="aiSend">➤</button>
+      </div>
+    </div>
+    <button id="btnAI">🤖</button>
 
     <div id="spectate" class="hidden">💀 Eliminado! A espectar… (clica / toca para mudar de jogador)</div>
     <div id="lockHint" class="hidden">🖱️ Clica no ecrã para jogar (ESC liberta o rato)</div>
