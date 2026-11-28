@@ -11,7 +11,7 @@ const Net = (() => {
   const EVENTS = [
     'init', 'roomState', 'blocks', 'roundStart', 'state', 'inv', 'itemDrop',
     'knockback', 'effect', 'eliminated', 'blockPlaced', 'blockRemoved',
-    'fx', 'swing', 'roundEnd', 'teleport', 'aiReply', 'connect_error', 'disconnect'
+    'fx', 'swing', 'roundEnd', 'teleport', 'aiReply', 'botSay', 'connect_error', 'disconnect'
   ];
 
   function on(ev, fn) {
