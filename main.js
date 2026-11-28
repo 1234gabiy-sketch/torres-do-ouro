@@ -80,7 +80,7 @@
     el.menuMsg.textContent = 'A ligar ao servidor…';
     Net.connect(name, platform);
     if (platform === 'pc') requestLock();
-    else lockPortrait();
+    else lockLandscape();
     requestAnimationFrame(frame);
   }
 
@@ -88,12 +88,12 @@
     try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignorar */ }
   }
 
-  // Telemóvel: ecrã inteiro + orientação vertical automática (onde o navegador permite)
-  function lockPortrait() {
+  // Telemóvel: ecrã inteiro + orientação horizontal automática (onde o navegador permite)
+  function lockLandscape() {
     try {
       const fs = document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : null;
       Promise.resolve(fs)
-        .then(() => (screen.orientation && screen.orientation.lock ? screen.orientation.lock('portrait') : null))
+        .then(() => (screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : null))
         .catch(() => {});
     } catch (e) { /* ignorar */ }
   }
