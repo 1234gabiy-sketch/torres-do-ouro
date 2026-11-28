@@ -129,3 +129,21 @@ body.mobile #btnBreak { right: 18px; bottom: 106px; }
   body.mobile #rotateMsg { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
     padding: 20px; text-align: center; font-size: 22px; font-weight: 800; background: #0b1030; }
 }
+
+/* ================= CHAT COM IA ================= */
+#btnAI { position: absolute; left: 14px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%; z-index: 8;
+  border: 2px solid rgba(255, 255, 255, .5); background: rgba(0, 0, 0, .5); color: #fff; font-size: 22px; pointer-events: auto; cursor: pointer; }
+#aiBox { position: absolute; left: 12px; bottom: 72px; width: 340px; max-width: 92vw; padding: 10px; border-radius: 12px;
+  background: rgba(0, 0, 0, .75); pointer-events: auto; z-index: 9; }
+#aiLog { max-height: 180px; overflow-y: auto; font-size: 14px; line-height: 1.4; margin-bottom: 8px; user-select: text; -webkit-user-select: text; }
+#aiLog div { margin-bottom: 5px; word-wrap: break-word; }
+#aiLog .me { color: #ffd740; }
+#aiLog .pending { opacity: .6; font-style: italic; }
+#aiRow { display: flex; gap: 6px; }
+#aiInput { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; outline: none; user-select: text; -webkit-user-select: text; }
+#aiInput:focus { border-color: #ffd740; }
+#aiSend { padding: 0 14px; border: none; border-radius: 8px; background: #ffd740; font-weight: 800; cursor: pointer; }
+body.mobile #btnAI { left: 18px; bottom: 132px; width: 42px; height: 42px; font-size: 20px; }
+body.mobile #aiBox { left: 50%; transform: translateX(-50%); top: 8px; bottom: auto; width: min(92vw, 460px); }
+body.mobile #aiLog { max-height: 80px; }
