@@ -21,7 +21,8 @@
     itemFill: $('itemFill'), itemTimer: $('itemTimer'), hotbar: $('hotbar'), selName: $('selName'),
     spectate: $('spectate'), lockHint: $('lockHint'), touch: $('touch'),
     joy: $('joy'), knob: $('knob'), look: $('lookzone'),
-    btnJump: $('btnJump'), btnUse: $('btnUse'), btnBreak: $('btnBreak'), btnPunch: $('btnPunch')
+    btnJump: $('btnJump'), btnUse: $('btnUse'), btnBreak: $('btnBreak'), btnPunch: $('btnPunch'),
+    aiBox: $('aiBox'), aiLog: $('aiLog'), aiInput: $('aiInput'), aiSend: $('aiSend'), btnAI: $('btnAI')
   };
 
   // ---------------- Estado ----------------
@@ -455,11 +456,17 @@
 
   const KEYS = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
   window.addEventListener('keydown', e => {
+    if (e.target === el.aiInput) {
+      if (e.key === 'Enter') sendAsk();
+      else if (e.key === 'Escape') closeChat();
+      return;
+    }
     if (e.target === el.nick) return;
     if (KEYS[e.code]) input[KEYS[e.code]] = 1;
     else if (e.code === 'Space') { input.jump = true; e.preventDefault(); }
     else if (/^Digit[1-5]$/.test(e.code)) selectSlot(parseInt(e.code.slice(5), 10) - 1);
     else if (e.code === 'KeyF') doPunch();
+    else if (e.code === 'KeyT' && me.av) { e.preventDefault(); openChat(); }
   });
   window.addEventListener('keyup', e => {
     if (KEYS[e.code]) input[KEYS[e.code]] = 0;
@@ -532,6 +539,54 @@
   bindBtn(el.btnUse, () => { mouseHeld = true; useSelected(); }, () => { mouseHeld = false; });
   bindBtn(el.btnBreak, () => breakTarget());
   bindBtn(el.btnPunch, () => doPunch());
+
+  // ---------------- Chat com a IA (Gemini via servidor) ----------------
+  const aiPending = [];
+  let chatOpen = false, aiHideTimer = null;
+
+  function addAiLine(who, text, cls) {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = who + ' ' + text;
+    el.aiLog.appendChild(d);
+    while (el.aiLog.children.length > 12) el.aiLog.removeChild(el.aiLog.firstChild);
+    el.aiLog.scrollTop = el.aiLog.scrollHeight;
+    return d;
+  }
+  function openChat() {
+    chatOpen = true;
+    clearTimeout(aiHideTimer);
+    el.aiBox.classList.remove('hidden');
+    input.f = input.b = input.l = input.r = 0; input.jump = false; mouseHeld = false;
+    if (document.pointerLockElement) document.exitPointerLock();
+    setTimeout(() => el.aiInput.focus(), 0);
+  }
+  function closeChat() {
+    chatOpen = false;
+    el.aiInput.blur();
+    el.aiBox.classList.add('hidden');
+  }
+  function sendAsk() {
+    const q = el.aiInput.value.trim();
+    if (!q) return;
+    el.aiInput.value = '';
+    addAiLine('Tu:', q, 'me');
+    aiPending.push(addAiLine('🤖', 'a pensar…', 'pending'));
+    Net.ask(q);
+  }
+  el.btnAI.addEventListener('click', () => { if (chatOpen) closeChat(); else openChat(); });
+  el.aiSend.addEventListener('click', sendAsk);
+  Net.on('aiReply', d => {
+    const line = aiPending.shift() || addAiLine('🤖', '', '');
+    line.className = '';
+    line.textContent = '🤖 ' + (d.error || d.a || '…');
+    el.aiLog.scrollTop = el.aiLog.scrollHeight;
+    if (!chatOpen) {                       // mostra a resposta e esconde ao fim de 20 s
+      el.aiBox.classList.remove('hidden');
+      clearTimeout(aiHideTimer);
+      aiHideTimer = setTimeout(() => { if (!chatOpen) el.aiBox.classList.add('hidden'); }, 20000);
+    }
+  });
 
   // ---------------- Atualização por frame ----------------
   function updateMe(dt) {
