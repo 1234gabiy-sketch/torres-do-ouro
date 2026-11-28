@@ -95,23 +95,34 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1630; c
 #btnPunch { right: 106px; bottom: 108px; }
 #btnBreak { right: 22px; bottom: 136px; }
 
-/* ================= MODO TELEMÓVEL (horizontal) ================= */
+/* ================= MODO TELEMÓVEL (horizontal) =================
+   Barra de itens no TOPO (nunca tapa os botões de baixo) */
 #rotateMsg { display: none; }
-body.mobile #hotbar { bottom: 8px; gap: 4px; pointer-events: auto; z-index: 6; }
-body.mobile .slot { width: 46px; height: 46px; border-width: 2px; pointer-events: auto; touch-action: none; }
-body.mobile .slot .ico { font-size: 22px; }
+body.mobile #hotbar { top: 8px; bottom: auto; gap: 4px; pointer-events: auto; z-index: 6; }
+body.mobile .slot { width: 42px; height: 42px; border-width: 2px; pointer-events: auto; touch-action: none; }
+body.mobile .slot.sel { transform: translateY(3px); }
+body.mobile .slot .ico { font-size: 20px; }
 body.mobile .slot .key { display: none; }
-body.mobile .slot .cnt { font-size: 12px; }
-body.mobile #selName { bottom: 58px; font-size: 12px; }
-body.mobile #effects { bottom: 80px; }
-body.mobile #toasts { bottom: 100px; }
-body.mobile #players { min-width: 130px; max-width: 160px; padding: 6px 8px; }
+body.mobile .slot .cnt { font-size: 11px; right: 4px; }
+body.mobile #selName { display: none; }
+body.mobile #itemTimer { top: 58px; width: 150px; }
+body.mobile #effects { bottom: auto; top: 90px; font-size: 13px; }
+body.mobile #toasts { bottom: 110px; }
+body.mobile #players { min-width: 120px; max-width: 150px; padding: 6px 8px; }
 body.mobile #playerList li { font-size: 12px; padding: 1px 0; }
-body.mobile #feed { width: 200px; }
-body.mobile .feed-item { font-size: 12px; padding: 4px 8px; }
-body.mobile #itemTimer { width: 160px; }
-body.mobile #banner { top: 22%; }
-body.mobile #spectate { bottom: 72px; font-size: 13px; }
+body.mobile #feed { width: 150px; }
+body.mobile .feed-item { font-size: 11px; padding: 3px 7px; }
+body.mobile #banner { top: 30%; font-size: 20px; }
+body.mobile #spectate { bottom: 20px; font-size: 12px; max-width: 46%; }
+
+/* Controlos compactos para não tapar o jogo nem se sobreporem */
+body.mobile #joy { width: 104px; height: 104px; left: 18px; bottom: 18px; }
+body.mobile #knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+body.mobile #touch button { width: 58px; height: 58px; font-size: 24px; }
+body.mobile #btnUse { right: 18px; bottom: 24px; width: 72px !important; height: 72px !important; }
+body.mobile #btnJump { right: 100px; bottom: 18px; }
+body.mobile #btnPunch { right: 96px; bottom: 84px; }
+body.mobile #btnBreak { right: 18px; bottom: 106px; }
 
 /* Se o telemóvel estiver em pé, pede para virar */
 @media (orientation: portrait) {
