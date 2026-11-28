@@ -21,7 +21,7 @@
     itemFill: $('itemFill'), itemTimer: $('itemTimer'), hotbar: $('hotbar'), selName: $('selName'),
     spectate: $('spectate'), lockHint: $('lockHint'), touch: $('touch'),
     joy: $('joy'), knob: $('knob'), look: $('lookzone'),
-    btnJump: $('btnJump'), btnUse: $('btnUse'), btnBreak: $('btnBreak')
+    btnJump: $('btnJump'), btnUse: $('btnUse'), btnBreak: $('btnBreak'), btnPunch: $('btnPunch')
   };
 
   // ---------------- Estado ----------------
@@ -41,7 +41,7 @@
   let locked = false, mouseHeld = false;
   const camPos = new THREE.Vector3();
   let spectateId = null;
-  const cd = { place: 0, sword: 0, shoot: 0, potion: 0 };
+  const cd = { place: 0, sword: 0, shoot: 0, potion: 0, punch: 0 };
   let faceUntil = 0;
   let lastT = performance.now();
 
@@ -80,14 +80,22 @@
     el.menuMsg.textContent = 'A ligar ao servidor…';
     Net.connect(name, platform);
     if (platform === 'pc') requestLock();
-    else if (document.documentElement.requestFullscreen) {
-      try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* ignorar */ }
-    }
+    else lockPortrait();
     requestAnimationFrame(frame);
   }
 
   function requestLock() {
     try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignorar */ }
+  }
+
+  // Telemóvel: ecrã inteiro + orientação vertical automática (onde o navegador permite)
+  function lockPortrait() {
+    try {
+      const fs = document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : null;
+      Promise.resolve(fs)
+        .then(() => (screen.orientation && screen.orientation.lock ? screen.orientation.lock('portrait') : null))
+        .catch(() => {});
+    } catch (e) { /* ignorar */ }
   }
 
   // ---------------- Avatares (blocos articulados) ----------------
@@ -384,8 +392,8 @@
     if (!me.alive) { cycleSpectate(); return; }
     if (phase !== 'playing') return;
     const item = SLOTS[slot];
-    if (!(inv[item] > 0)) return;
     const now = performance.now();
+    if (!(inv[item] > 0)) { punch(now); return; }   // sem item: soco com a mão vazia
     const { d, ray } = aim();
 
     if (item === 'block') {
@@ -407,6 +415,16 @@
       if (now - cd.potion < 600) return;
       cd.potion = now; Net.potion();
     }
+  }
+
+  function punch(now) {
+    if (now - cd.punch < 450) return;
+    cd.punch = now; me.ry = yaw; faceUntil = now + 500; me.av.swing = 0.3;
+    Net.punch(me.ry);
+  }
+  function doPunch() {
+    if (!me.alive || phase !== 'playing') return;
+    punch(performance.now());
   }
 
   function breakTarget() {
@@ -441,6 +459,7 @@
     if (KEYS[e.code]) input[KEYS[e.code]] = 1;
     else if (e.code === 'Space') { input.jump = true; e.preventDefault(); }
     else if (/^Digit[1-5]$/.test(e.code)) selectSlot(parseInt(e.code.slice(5), 10) - 1);
+    else if (e.code === 'KeyF') doPunch();
   });
   window.addEventListener('keyup', e => {
     if (KEYS[e.code]) input[KEYS[e.code]] = 0;
@@ -512,6 +531,7 @@
   bindBtn(el.btnJump, () => { input.jump = true; }, () => { input.jump = false; });
   bindBtn(el.btnUse, () => { mouseHeld = true; useSelected(); }, () => { mouseHeld = false; });
   bindBtn(el.btnBreak, () => breakTarget());
+  bindBtn(el.btnPunch, () => doPunch());
 
   // ---------------- Atualização por frame ----------------
   function updateMe(dt) {
@@ -611,7 +631,7 @@
       if (me.alive) {
         me.av.group.visible = true;
         updateMe(dt);
-        if (mouseHeld && SLOTS[slot] === 'block') useSelected();
+        if (mouseHeld && (SLOTS[slot] === 'block' || !(inv[SLOTS[slot]] > 0))) useSelected();
       } else {
         me.av.group.visible = false;
       }
