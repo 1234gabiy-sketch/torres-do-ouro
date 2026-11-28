@@ -381,6 +381,27 @@ io.on('connection', socket => {
     }
   });
 
+  // Soco com a mão vazia: sem item, alcance curto, knockback fraco
+  socket.on('punch', d => {
+    if (!ready()) return;
+    const now = Date.now();
+    if (now - (me.last.punch || 0) < 430) return;
+    me.last.punch = now;
+    if (d && Number.isFinite(d.ry)) me.ry = d.ry;
+    io.to(room.id).emit('swing', { id: me.id });
+    const fx = Math.sin(me.ry), fz = Math.cos(me.ry);
+    for (const q of room.players.values()) {
+      if (q === me || !q.alive) continue;
+      const dx = q.x - me.x, dz = q.z - me.z, dy = q.y - me.y;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 2.8 || Math.abs(dy) > 2) continue;
+      const dot = dist < 0.001 ? 1 : (dx * fx + dz * fz) / dist;
+      if (dot < 0.3) continue;
+      knock(room, q, me.id, dist < 0.001 ? fx : dx, dist < 0.001 ? fz : dz, 6, 3.5);
+      io.to(room.id).emit('fx', { t: 'hit', x: q.x, y: q.y + 1, z: q.z });
+    }
+  });
+
   socket.on('shoot', d => {
     if (!ready() || !d) return;
     const kind = d.kind === 'arrow' ? 'arrow' : 'snowball';
