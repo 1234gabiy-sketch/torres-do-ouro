@@ -52,7 +52,8 @@ const World = (() => {
     scene.background = new THREE.CanvasTexture(sc);
     scene.fog = new THREE.Fog(0x9bd8ff, 70, 260);
 
-    camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 600);
+    const fovFor = a => (a < 1 ? 85 : 70);
+    camera = new THREE.PerspectiveCamera(fovFor(window.innerWidth / window.innerHeight), window.innerWidth / window.innerHeight, 0.1, 600);
     camera.position.set(0, 20, 30);
     camera.lookAt(0, 8, 0);
 
@@ -106,6 +107,7 @@ const World = (() => {
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
+      camera.fov = fovFor(camera.aspect);
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
