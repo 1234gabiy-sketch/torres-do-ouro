@@ -1,0 +1,111 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1630; color: #fff; font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+/* ================= MENU ================= */
+#menu { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto;
+  background: radial-gradient(circle at 50% 15%, #4aa3ff 0%, #2740b8 50%, #0b1030 100%); }
+.card { width: 100%; max-width: 450px; padding: 28px 26px; border-radius: 22px; text-align: center;
+  background: rgba(10, 16, 48, .72); backdrop-filter: blur(8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+.card h1 { font-size: 34px; letter-spacing: .5px; text-shadow: 0 3px 0 #1b2a80; }
+.card .sub { margin: 6px 0 20px; opacity: .8; }
+#nick { width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px; text-align: center; outline: none;
+  user-select: text; -webkit-user-select: text; }
+#nick:focus { border-color: #ffd740; }
+.label { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; opacity: .7; }
+.platforms { display: flex; gap: 10px; }
+.plat { flex: 1; padding: 14px 8px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .08); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: .15s; }
+.plat.selected { border-color: #ffd740; background: rgba(255, 215, 64, .2); transform: translateY(-2px); }
+#playBtn { margin-top: 20px; width: 100%; padding: 16px; border: none; border-radius: 16px; font-size: 22px; font-weight: 800;
+  color: #3b2a00; background: linear-gradient(#ffe066, #ffb300); box-shadow: 0 6px 0 #b27a00; cursor: pointer; }
+#playBtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b27a00; }
+#menuMsg { min-height: 22px; margin-top: 12px; color: #ffd740; font-size: 14px; }
+.help { margin-top: 12px; text-align: left; font-size: 13px; line-height: 1.7; opacity: .85; list-style: none; }
+.help li { margin-bottom: 6px; }
+.help b { color: #ffd740; }
+
+/* ================= HUD ================= */
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+
+#crosshair { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 0 4px #000, inset 0 0 4px #000; }
+#crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #ff5252; }
+
+#banner { position: absolute; top: 16%; left: 50%; transform: translateX(-50%); max-width: 92%; text-align: center;
+  font-size: clamp(20px, 3.8vw, 42px); font-weight: 800; padding: 8px 22px; border-radius: 16px;
+  background: rgba(0, 0, 0, .4); text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+/* Tabela de jogadores / pontuação */
+#players { position: absolute; top: 12px; left: 12px; min-width: 190px; max-width: 230px; max-height: 60vh; overflow: hidden;
+  padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, .42); }
+#players h3 { font-size: 14px; margin-bottom: 6px; color: #ffd740; letter-spacing: .5px; }
+#playerList { list-style: none; }
+#playerList li { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0; }
+#playerList li.dead { opacity: .4; text-decoration: line-through; }
+#playerList .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+#playerList .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#playerList .wins { font-size: 13px; opacity: .9; }
+
+/* Feed de eliminações */
+#feed { position: absolute; top: 12px; right: 12px; width: 280px; display: flex; flex-direction: column; align-items: flex-end; }
+.feed-item { margin-bottom: 6px; padding: 6px 10px; border-radius: 8px; font-size: 14px; background: rgba(0, 0, 0, .55);
+  border-right: 4px solid #ff5252; animation: slidein .2s ease-out; }
+@keyframes slidein { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Temporizador de itens */
+#itemTimer { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 220px; text-align: center; }
+#itemLabel { font-size: 14px; font-weight: 700; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); margin-bottom: 4px; }
+#itemBar { height: 10px; border-radius: 6px; background: rgba(0, 0, 0, .5); overflow: hidden; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+#itemFill { height: 100%; width: 0; background: linear-gradient(90deg, #69f0ae, #ffd740); }
+
+#toasts { position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.toast { margin-top: 6px; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 15px; background: rgba(0, 0, 0, .6); animation: slidein .2s ease-out; }
+#effects { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); font-weight: 800; font-size: 15px; text-shadow: 0 2px 0 #000; }
+#selName { position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 700; text-shadow: 0 2px 0 #000; }
+
+/* Barra de inventário */
+#hotbar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.slot { position: relative; width: 66px; height: 66px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .5); border: 3px solid rgba(255, 255, 255, .3); transition: transform .1s; }
+.slot.sel { border-color: #ffd740; background: rgba(255, 215, 64, .22); transform: translateY(-6px); }
+.slot.empty { opacity: .45; }
+.slot .key { position: absolute; top: 2px; left: 6px; font-size: 12px; font-weight: 700; opacity: .8; }
+.slot .ico { font-size: 30px; }
+.slot .cnt { position: absolute; right: 6px; bottom: 2px; font-size: 15px; font-weight: 800; text-shadow: 0 1px 0 #000; }
+
+#spectate { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 14px; text-align: center;
+  font-weight: 700; background: rgba(0, 0, 0, .6); max-width: 90%; }
+#lockHint { position: absolute; top: 55%; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 14px; font-weight: 700; background: rgba(0, 0, 0, .65); }
+
+/* ================= CONTROLOS TÁTEIS ================= */
+#touch { position: absolute; inset: 0; pointer-events: none; }
+#lookzone { position: absolute; right: 0; top: 0; width: 60%; height: 100%; pointer-events: auto; touch-action: none; }
+#joy { position: absolute; left: 22px; bottom: 26px; width: 130px; height: 130px; border-radius: 50%; pointer-events: auto; touch-action: none;
+  background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .35); }
+#knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+#touch button { position: absolute; z-index: 2; width: 70px; height: 70px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .5);
+  background: rgba(0, 0, 0, .4); color: #fff; font-size: 28px; pointer-events: auto; touch-action: none; }
+#touch button:active { background: rgba(255, 215, 64, .5); }
+#btnUse { right: 24px; bottom: 46px; width: 84px !important; height: 84px !important; }
+#btnJump { right: 120px; bottom: 26px; }
+#btnBreak { right: 40px; bottom: 148px; }
+
+/* ================= MODO TELEMÓVEL ================= */
+body.mobile #hotbar { bottom: 8px; gap: 4px; pointer-events: auto; }
+body.mobile .slot { width: 46px; height: 46px; border-width: 2px; }
+body.mobile .slot .ico { font-size: 22px; }
+body.mobile .slot .key { display: none; }
+body.mobile .slot .cnt { font-size: 12px; }
+body.mobile #selName, body.mobile #effects { bottom: 62px; }
+body.mobile #effects { bottom: 80px; }
+body.mobile #toasts { bottom: 100px; }
+body.mobile #players { min-width: 130px; max-width: 160px; padding: 6px 8px; }
+body.mobile #playerList li { font-size: 12px; padding: 1px 0; }
+body.mobile #feed { width: 200px; }
+body.mobile .feed-item { font-size: 12px; padding: 4px 8px; }
+body.mobile #itemTimer { width: 160px; }
+body.mobile #banner { top: 22%; }
