@@ -270,6 +270,7 @@
   });
 
   Net.on('roundEnd', d => { lastWinner = d.winnerName; });
+  Net.on('botSay', d => addFeed(d.name + ': ' + d.text));
 
   // ---------------- HUD ----------------
   function setBanner(txt) {
