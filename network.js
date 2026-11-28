@@ -41,6 +41,7 @@ const Net = (() => {
   const sword = ry => socket && socket.emit('sword', { ry });
   const shoot = (kind, dx, dy, dz) => socket && socket.emit('shoot', { kind, dx, dy, dz });
   const potion = () => socket && socket.emit('potion');
+  const punch = ry => socket && socket.emit('punch', { ry });
 
-  return { connect, on, sendMove, place, breakBlock, sword, shoot, potion };
+  return { connect, on, sendMove, place, breakBlock, sword, punch, shoot, potion };
 })();
