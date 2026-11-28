@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Torres da Fortuna 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ===== MENU INICIAL ===== -->
+  <div id="menu">
+    <div class="card">
+      <h1>🏰 Torres da Fortuna</h1>
+      <p class="sub">Empurra, constrói e sobrevive. O último de pé vence!</p>
+      <input id="nick" maxlength="14" placeholder="O teu nickname" autocomplete="off">
+      <div class="label">Como vais jogar?</div>
+      <div class="platforms">
+        <button class="plat selected" data-p="pc">💻 Computador</button>
+        <button class="plat" data-p="mobile">📱 Telemóvel</button>
+      </div>
+      <button id="playBtn">JOGAR</button>
+      <div id="menuMsg"></div>
+      <ul class="help">
+        <li>💻 <b>WASD</b> mover · <b>Espaço</b> saltar · <b>1-5</b> itens · <b>Clique esq.</b> usar/colocar · <b>Clique dir.</b> partir bloco</li>
+        <li>📱 Joystick à esquerda · arrasta à direita para olhar · botões ✋ usar e ⛏ partir (melhor na horizontal)</li>
+        <li>Itens aleatórios chegam a cada 5 segundos. Só jogadores reais, sem bots!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="banner" class="hidden"></div>
+
+    <div id="players">
+      <h3 id="playersTitle"></h3>
+      <ul id="playerList"></ul>
+    </div>
+
+    <div id="feed"></div>
+
+    <div id="itemTimer" class="hidden">
+      <div id="itemLabel"></div>
+      <div id="itemBar"><div id="itemFill"></div></div>
+    </div>
+
+    <div id="toasts"></div>
+    <div id="effects"></div>
+    <div id="selName"></div>
+    <div id="hotbar"></div>
+
+    <div id="spectate" class="hidden">💀 Eliminado! A espectar… (clica / toca para mudar de jogador)</div>
+    <div id="lockHint" class="hidden">🖱️ Clica no ecrã para jogar (ESC liberta o rato)</div>
+
+    <div id="touch" class="hidden">
+      <div id="lookzone"></div>
+      <div id="joy"><div id="knob"></div></div>
+      <button id="btnJump">⤒</button>
+      <button id="btnUse">✋</button>
+      <button id="btnBreak">⛏</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="network.js"></script>
+  <script src="world.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
